@@ -14,16 +14,195 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      broadcast_messages: {
+        Row: {
+          id: string
+          message: string
+          recipient_count: number | null
+          sent_at: string | null
+          sent_by: string
+        }
+        Insert: {
+          id?: string
+          message: string
+          recipient_count?: number | null
+          sent_at?: string | null
+          sent_by: string
+        }
+        Update: {
+          id?: string
+          message?: string
+          recipient_count?: number | null
+          sent_at?: string | null
+          sent_by?: string
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          address: Json
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string | null
+          delivery_type: Database["public"]["Enums"]["delivery_type"]
+          id: string
+          items: Json
+          order_string: string
+          payment_image_url: string | null
+          phone: string
+          rejection_reason: string | null
+          status: Database["public"]["Enums"]["order_status"] | null
+          telegram_user_id: number
+          total_cost: number
+          updated_at: string | null
+          user_name: string
+        }
+        Insert: {
+          address: Json
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string | null
+          delivery_type: Database["public"]["Enums"]["delivery_type"]
+          id?: string
+          items: Json
+          order_string: string
+          payment_image_url?: string | null
+          phone: string
+          rejection_reason?: string | null
+          status?: Database["public"]["Enums"]["order_status"] | null
+          telegram_user_id: number
+          total_cost: number
+          updated_at?: string | null
+          user_name: string
+        }
+        Update: {
+          address?: Json
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string | null
+          delivery_type?: Database["public"]["Enums"]["delivery_type"]
+          id?: string
+          items?: Json
+          order_string?: string
+          payment_image_url?: string | null
+          phone?: string
+          rejection_reason?: string | null
+          status?: Database["public"]["Enums"]["order_status"] | null
+          telegram_user_id?: number
+          total_cost?: number
+          updated_at?: string | null
+          user_name?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          name: string
+          price: number
+          product_id: string
+          stock: number
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name: string
+          price: number
+          product_id: string
+          stock?: number
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          name?: string
+          price?: number
+          product_id?: string
+          stock?: number
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_banned: boolean | null
+          phone: string | null
+          telegram_user_id: number | null
+          updated_at: string | null
+          username: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id: string
+          is_banned?: boolean | null
+          phone?: string | null
+          telegram_user_id?: number | null
+          updated_at?: string | null
+          username?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_banned?: boolean | null
+          phone?: string | null
+          telegram_user_id?: number | null
+          updated_at?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      generate_order_string: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      delivery_type: "express_cars" | "delivery_company"
+      order_status: "pending" | "approved" | "rejected" | "delivered"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +329,10 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      delivery_type: ["express_cars", "delivery_company"],
+      order_status: ["pending", "approved", "rejected", "delivered"],
+    },
   },
 } as const
