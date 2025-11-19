@@ -1,0 +1,19 @@
+{
+  "name": "telegram-order-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot for product ordering with Supabase backend",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": ["telegram", "bot", "supabase", "orders"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "dotenv": "^16.3.1",
+    "grammy": "^1.19.2"
+  }
+}
